@@ -9,7 +9,9 @@ namespace Config {
 
 	void Load();						// baca ExterCore.ini
 	void Save();						// tulis ExterCore.ini
-	void ResetDefaults();				// kembalikan semua pengaturan ke nilai awal
+	void ResetDefaults();
+	void SaveProfile(int slot);			// ExterCore_profile<slot>.ini
+	bool LoadProfile(int slot);			// false bila belum ada				// kembalikan semua pengaturan ke nilai awal
 
 	void Bind(const char* section, const char* key, bool* p);
 	void Bind(const char* section, const char* key, int* p);

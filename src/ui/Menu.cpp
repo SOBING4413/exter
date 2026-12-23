@@ -110,6 +110,7 @@ void main()
 
 		// Extras (self / vehicle / world / misc)
 		Extras::Loop();
+		More::Loop();
 
 		// Features:: (rainbow menu dll)
 		Features::UpdateLoop();
@@ -134,7 +135,7 @@ void main()
 		{
 			Menu::Title("Menu Utama");
 			Menu::MenuOption("Player", HubPlayer);
-			Menu::MenuOption("Weapons", HubWeapon);
+			Menu::MenuOption("Weapons", weapon);
 			Menu::MenuOption("Vehicle", HubVehicle);
 			Menu::MenuOption("World & Teleport", HubWorld);
 			Menu::MenuOption("Story Mode", HubStory);
@@ -151,18 +152,13 @@ void main()
 			Menu::MenuOption("Local", Local);
 			Menu::MenuOption("Self Options", OnlineSelfMenu);
 			Menu::MenuOption("Extras: Self", ExtrasSelfMenu);
-		}
-		break;
-		case HubWeapon:
-		{
-			Menu::Title("Weapons");
-			Menu::MenuOption("Weapon List", weapon);
-			Menu::MenuOption("Weapon Options", OnlineWeaponMenu);
+			Menu::MenuOption("Skin Changer", SkinMenu);
 		}
 		break;
 		case HubVehicle:
 		{
 			Menu::Title("Vehicle");
+			Menu::MenuOption("Spawn Vehicle", VehicleSpawnMenu);
 			Menu::MenuOption("Vehicle Options", OnlineVehicleMenu);
 			Menu::MenuOption("Extras: Vehicle", ExtrasVehicleMenu);
 		}
@@ -171,6 +167,7 @@ void main()
 		{
 			Menu::Title("World & Teleport");
 			Menu::MenuOption("Teleport", teleport);
+			Menu::MenuOption("Time & Speed", TimeSpeedMenu);
 			Menu::MenuOption("Extras: World", ExtrasWorldMenu);
 			Menu::MenuOption("Extras: Misc", ExtrasMiscMenu);
 		}
@@ -275,7 +272,6 @@ void main()
 		case OnlineSelfMenu:
 		{
 			Menu::Title("Online Self");
-			Menu::Toggle("Player Invincible", GodMode);
 			Menu::Toggle("Super Run", SuperRun);
 			Menu::Float("Super Run Speed", SuperRunSpeed, 1, 5);
 			Menu::Toggle("No Ragdoll", NoRagdoll);
@@ -283,12 +279,7 @@ void main()
 			Menu::Toggle("No Clip", Sv_NoClip);
 			Menu::Toggle("Spin Player", SpinPlayer);
 			Menu::Toggle("Ragdoll", Ragdoll);
-			if (Menu::Option("Heal Player")) { healPlayer(); }
-			if (Menu::Option("Give Armor")) { giveArmor(); }
-			if (Menu::Option("Teleport To Waypoint")) { TeleportToWaypoint(); }
 			if (Menu::Option("Teleport Forward")) { TeleportForward(10.0f); }
-			if (Menu::Option("Save Position")) { savePosition(); }
-			if (Menu::Option("Load Position")) { loadPosition(); }
 		}
 		break;
 #pragma endregion Online Self Menu
@@ -308,38 +299,30 @@ void main()
 		break;
 #pragma endregion Online Vehicle Menu
 
-#pragma region Online Weapon Menu
-		case OnlineWeaponMenu:
-		{
-			Menu::Title("Online Weapon");
-			Menu::Toggle("Infinite Ammo", InfiniteAmmo);
-			Menu::Toggle("Explosive Ammo", ExplosiveAmmo);
-			Menu::Toggle("Fire Ammo", FireAmmo);
-			Menu::Toggle("No Recoil", NoRecoil);
-			if (Menu::Option("Give All Weapons")) { giveAllWeapons(); }
-			DrawCustomDamage();
-		}
-		break;
-#pragma endregion Online Weapon Menu
 
 #pragma region weapon Menu
 		case weapon:
 		{
-			Menu::Title("Weapon");
-			Menu::Toggle("Infinify Ammo", Infinify_Ammo);
+			Menu::Title("Weapons");
 			if (Menu::Option("Give All Weapons"))
 			{
 				int n = GiveAllWeaponsNow();
 				notifyleft(Menu::Tools::StringToChar("~g~" + std::to_string(n) + " senjata diberikan"));
 			}
-			DrawCustomDamage();
-			if (Menu::Option("Remove all weapons"))
+			if (Menu::Option("Remove All Weapons"))
 			{
 				WEAPON::REMOVE_ALL_PED_WEAPONS(PLAYER::PLAYER_PED_ID(), true);
 			}
+			Menu::MenuOption("Tint & Attachment", WeaponModsMenu);
+			Menu::Toggle("Infinite Ammo", InfiniteAmmo);
+			Menu::Toggle("Infinite Clip (tanpa reload)", Infinify_Ammo);
+			Menu::Toggle("Explosive Ammo", ExplosiveAmmo);
+			Menu::Toggle("Fire Ammo", FireAmmo);
+			Menu::Toggle("No Recoil", NoRecoil);
 			Menu::Toggle("Rapid Fire", RapidFireFlag);
 			Menu::Toggle("Infinite Combat Roll", InfiniteRoll);
 			Menu::Toggle("Silent Aim", SilentAimFlag);
+			DrawCustomDamage();
 		}
 		break;
 #pragma endregion weapon Menu
@@ -347,7 +330,9 @@ void main()
 #pragma region teleport Menu
 		case teleport:
 		{
-			Menu::Title("teleport");
+			Menu::Title("Teleport");
+			Menu::MenuOption("Lokasi Populer", TeleportListMenu);
+			Menu::MenuOption("Slot Posisi (5)", TeleportSlotMenu);
 			if (Menu::Option("Teleport to waypoint"))
 			{
 				teleport_to_marker();
@@ -494,8 +479,9 @@ void main()
 			Menu::Title("Settings");
 			Menu::MenuOption("~g~Toggle ~y~Options", ToggleOptions);
 			Menu::Toggle("Scrollbar", Menu::Settings::scrollbar);
-			Menu::Toggle("Rainbow Menu", Features::rainbowmenu);
 			Menu::MenuOption("Tema Warna", ThemeMenu);
+			Menu::MenuOption("Overlay Info", OverlayMenu);
+			Menu::MenuOption("Profil Pengaturan", ProfileMenu);
 			Menu::MenuOption("Hotkey", HotkeyMenu);
 			{
 				static const char* speedName[] = { "Lambat", "Normal", "Cepat", "Sangat Cepat" };
@@ -516,6 +502,18 @@ void main()
 		}
 		break;
 #pragma endregion Settings Menu
+
+#pragma region Fitur Tambahan v2
+		case VehicleSpawnMenu:   More::DrawVehicleCategories(); break;
+		case VehicleCatalogMenu: More::DrawVehicleCatalog(); break;
+		case WeaponModsMenu:     More::DrawWeaponMods(); break;
+		case TeleportListMenu:   More::DrawTeleportLocations(); break;
+		case TeleportSlotMenu:   More::DrawTeleportSlots(); break;
+		case SkinMenu:           More::DrawSkins(); break;
+		case TimeSpeedMenu:      More::DrawTimeSpeed(); break;
+		case OverlayMenu:        More::DrawOverlay(); break;
+		case ProfileMenu:        More::DrawProfiles(); break;
+#pragma endregion Fitur Tambahan v2
 
 #pragma region Theme Menu
 		case ThemeMenu:

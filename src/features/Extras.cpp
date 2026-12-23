@@ -302,7 +302,6 @@ namespace Extras {
 	void DrawMisc()
 	{
 		Menu::Title("Misc");
-		Menu::Toggle("Show Coordinates", ShowCoords);
 		Menu::Toggle("Hide HUD", HideHud);
 		Menu::Toggle("Hide Radar", HideRadar);
 		if (Menu::Option("Copy Coords To Log"))

@@ -53,6 +53,17 @@ enum SubMenus { //Add Sub Menus in here
 	HubWorld,
 	HubStory,
 	HubOnline,
+
+	// Fitur tambahan v2
+	VehicleSpawnMenu,
+	VehicleCatalogMenu,
+	WeaponModsMenu,
+	TeleportListMenu,
+	TeleportSlotMenu,
+	SkinMenu,
+	TimeSpeedMenu,
+	OverlayMenu,
+	ProfileMenu,
 };
 
 // toggle

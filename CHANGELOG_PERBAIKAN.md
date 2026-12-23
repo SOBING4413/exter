@@ -79,3 +79,8 @@ Catatan: belum dikompilasi (tidak ada MSVC di sini). Build dengan Visual Studio 
 ## Console (DLL) bergaya Exter
 - Banner "PRO MOD" lama diganti banner EXTER hijau + "by Exter Interactive". Log berformat `WAKTU │ LEVEL │ pesan` dengan warna (INFO/OK/ERR), pembungkus "[ ... ]" dan "<!>" dirapikan. Ukuran jendela diatur, judul memuat versi. File log tetap teks biasa.
 - Logo di banner menu dalam game dimatikan (tulisan EXTER / INTERACTIVE kembali di tengah). Ikon Loader.exe tetap memakai logo.
+
+## Fitur baru v2 (features/More.cpp) + pembersihan duplikat
+Baru: Spawn Vehicle (9 kategori, ~130 kendaraan, opsi masuk/max upgrade), Tint & Attachment senjata, Teleport Lokasi Populer (16) + 5 Slot Posisi (tersimpan di config), Skin Changer (20), Slow Motion, Jam Berjalan Cepat, Kecepatan NoClip, Overlay (FPS, km/h, koordinat), Profil Pengaturan (3 slot).
+Duplikat dihapus dari menu (kode tetap ada): Player Invincible (sama dengan Godmode), Heal/Armor di Online Self (sama dengan Fix player), Teleport To Waypoint & Save/Load Position di Online Self, menu Online Weapon digabung ke Weapons, Rainbow Menu ganda di Settings, toggle Show Coordinates ganda di Extras: Misc.
+Perbaikan: Pull From Sky sebelumnya malah menaikkan pemain +50, sekarang menurunkan ke tanah.

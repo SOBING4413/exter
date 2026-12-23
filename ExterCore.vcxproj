@@ -97,6 +97,7 @@
     <ClInclude Include="src\game\enums.h" />
     <ClInclude Include="src\features\Extras.h" />
     <ClInclude Include="src\core\Config.h" />
+    <ClInclude Include="src\features\More.h" />
     <ClInclude Include="src\features\Features.h" />
     <ClInclude Include="src\features\Functions.h" />
     <ClInclude Include="src\hooking\Hooking.h" />
@@ -129,6 +130,7 @@
     </ClCompile>
     <ClCompile Include="src\features\Extras.cpp" />
     <ClCompile Include="src\core\Config.cpp" />
+    <ClCompile Include="src\features\More.cpp" />
     <ClCompile Include="src\core\Crash.cpp" />
     <ClCompile Include="src\features\Features.cpp" />
     <ClCompile Include="src\features\Functions.cpp" />

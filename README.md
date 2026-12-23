@@ -32,6 +32,9 @@ Opsi Loader: `Loader.exe --delay 15` (tambah waktu tunggu), `Loader.exe --eject`
 
 Hapus `ExterCore.ini` untuk mengembalikan semua pengaturan ke awal, atau pakai *Settings > Reset ke Awal*.
 
+## Fitur utama
+Player (Local, Self, Extras, Skin Changer) | Weapons (Give All, Custom Damage, Tint & Attachment) | Vehicle (Spawn katalog, opsi, Extras) | World & Teleport (lokasi populer, 5 slot, waktu & slow motion, cuaca) | Story Mode | Online | Protections | Settings (tema, hotkey, overlay, profil).
+
 ## Settings menu
 Tema warna (default Exter Hijau, 9+ preset, Rainbow), kecepatan animasi, notifikasi toggle, hotkey, simpan / muat / reset pengaturan.
 

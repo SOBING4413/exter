@@ -522,7 +522,7 @@ void noClip(bool toggle)
 	}
 
 	// kecepatan noclip
-	const float speed = 1.5f;
+	const float speed = More::NoClipSpeed;
 	Vector3 pos = ENTITY::GET_ENTITY_COORDS(e, true);
 	Vector3 camRot = CAM::GET_GAMEPLAY_CAM_ROT(2);
 
@@ -687,9 +687,13 @@ void sendToSky()
 void pullFromSky()
 {
 	Ped me = PLAYER::PLAYER_PED_ID();
-	// just drop by clearing velocity + height
+	// turunkan ke tanah (kode lama malah menaikkan +50, kebalikan dari namanya)
 	Vector3 p = ENTITY::GET_ENTITY_COORDS(me, true);
-	ENTITY::SET_ENTITY_COORDS_NO_OFFSET(me, p.x, p.y, p.z + 50.0f, 1, 0, 0);
+	float gz = 0.0f;
+	if (GAMEPLAY::GET_GROUND_Z_FOR_3D_COORD(p.x, p.y, p.z, &gz, 0))
+		ENTITY::SET_ENTITY_COORDS_NO_OFFSET(me, p.x, p.y, gz + 0.5f, 1, 0, 0);
+	else
+		ENTITY::SET_ENTITY_COORDS_NO_OFFSET(me, p.x, p.y, p.z - 50.0f, 1, 0, 0);
 }
 
 void teleportAllToMe()

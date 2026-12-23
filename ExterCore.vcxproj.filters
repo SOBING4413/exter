@@ -16,6 +16,7 @@
     <ClInclude Include="src\game\enums.h"><Filter>src\game</Filter></ClInclude>
     <ClInclude Include="src\features\Extras.h"><Filter>src\features</Filter></ClInclude>
     <ClInclude Include="src\core\Config.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\features\More.h"><Filter>src\features</Filter></ClInclude>
     <ClInclude Include="src\features\Features.h"><Filter>src\features</Filter></ClInclude>
     <ClInclude Include="src\features\Functions.h"><Filter>src\features</Filter></ClInclude>
     <ClInclude Include="src\hooking\Hooking.h"><Filter>src\hooking</Filter></ClInclude>
@@ -39,6 +40,7 @@
     <ClCompile Include="src\core\dllmain.cpp"><Filter>src\core</Filter></ClCompile>
     <ClCompile Include="src\features\Extras.cpp"><Filter>src\features</Filter></ClCompile>
     <ClCompile Include="src\core\Config.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\features\More.cpp"><Filter>src\features</Filter></ClCompile>
     <ClCompile Include="src\core\Crash.cpp"><Filter>src\core</Filter></ClCompile>
     <ClCompile Include="src\features\Features.cpp"><Filter>src\features</Filter></ClCompile>
     <ClCompile Include="src\features\Functions.cpp"><Filter>src\features</Filter></ClCompile>

@@ -91,15 +91,22 @@ void Config::Init(HMODULE hModule)
 	Bind("Extras", "HideHud", &Extras::HideHud);
 	Bind("Extras", "HideRadar", &Extras::HideRadar);
 	Bind("Extras", "ShowCoords", &Extras::ShowCoords);
+	More::RegisterConfig();
 }
+
+static bool LoadFrom(const std::string& file);
+static void SaveTo(const std::string& file);
 
 void Config::Load()
 {
 	std::string file = Path(Mod_Menu_Name ".ini");
-	if (GetFileAttributesA(file.c_str()) == INVALID_FILE_ATTRIBUTES) {
+	if (!LoadFrom(file))
 		Log::Msg("Config belum ada, memakai pengaturan awal (dibuat saat Save).");
-		return;
-	}
+}
+
+static bool LoadFrom(const std::string& file)
+{
+	if (GetFileAttributesA(file.c_str()) == INVALID_FILE_ATTRIBUTES) return false;
 	char buf[64];
 	for (auto& e : g_entries) {
 		GetPrivateProfileStringA(e.sec, e.key, "", buf, sizeof(buf), file.c_str());
@@ -115,13 +122,15 @@ void Config::Load()
 	if (Menu::Settings::menuX < 0.12f || Menu::Settings::menuX > 0.88f) Menu::Settings::menuX = 0.75f;
 	if (ToggleSwitch < 1 || ToggleSwitch > 3) ToggleSwitch = 1;
 	if (Menu::Settings::m_OpenKey <= 6 || Menu::Settings::m_OpenKey > 254) Menu::Settings::m_OpenKey = VK_MULTIPLY;
-	if (UnloadKey <= 6 || UnloadKey > 254) UnloadKey = VK_DELETE;
+	if (Config::UnloadKey <= 6 || Config::UnloadKey > 254) Config::UnloadKey = VK_DELETE;
 	Log::Msg("Config dimuat: %s", file.c_str());
+	return true;
 }
 
-void Config::Save()
+void Config::Save() { SaveTo(Path(Mod_Menu_Name ".ini")); }
+
+static void SaveTo(const std::string& file)
 {
-	std::string file = Path(Mod_Menu_Name ".ini");
 	char buf[64];
 	for (auto& e : g_entries) {
 		switch (e.type) {
@@ -133,6 +142,9 @@ void Config::Save()
 	}
 	Log::Msg("Config disimpan: %s", file.c_str());
 }
+
+void Config::SaveProfile(int slot) { SaveTo(Path(("ExterCore_profile" + std::to_string(slot) + ".ini").c_str())); }
+bool Config::LoadProfile(int slot) { return LoadFrom(Path(("ExterCore_profile" + std::to_string(slot) + ".ini").c_str())); }
 
 void Config::ResetDefaults()
 {
