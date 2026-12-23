@@ -1,0 +1,58 @@
+# ExterCore v2.0
+
+Mod menu untuk GTA V (single player). Dibangun di atas basis MinHook + native invoker.
+
+## Build (satu klik)
+1. Pasang Visual Studio dengan workload **Desktop development with C++**.
+2. Jalankan **`Build.bat`**. Skrip ini menghapus cache lama, lalu membuild `ExterCore.dll` dan `Loader.exe` (Release x64).
+3. Hasil ada di `Build\Release\`.
+
+## Pemakaian
+1. Buka GTA V sampai masuk game (story mode disarankan).
+2. Jalankan `Build\Release\Loader.exe` (otomatis meminta Administrator). Loader menunggu game siap, memeriksa DLL, lalu memuatnya.
+3. Buka menu dengan **`*` (Numpad)**. Semua tombol bisa diganti di *Settings > Hotkey*.
+
+| Tombol | Fungsi |
+|---|---|
+| Numpad 8 / 2  atau  Panah atas / bawah | Naik / turun |
+| Numpad 4 / 6  atau  Panah kiri / kanan | Kurangi / tambah nilai |
+| Numpad 5  atau  Enter | Pilih |
+| Numpad 0  atau  Backspace | Kembali |
+| `*` | Buka / tutup menu (bisa diganti) |
+| `Delete` | Unload menu (bisa diganti) |
+
+Opsi Loader: `Loader.exe --delay 15` (tambah waktu tunggu), `Loader.exe --eject` (lepas DLL dari game).
+
+## File yang dibuat otomatis (di folder DLL)
+| File | Isi |
+|---|---|
+| `ExterCore.ini` | Pengaturan: tema, hotkey, kecepatan animasi, toggle Self/Vehicle/Extras. Disimpan otomatis saat unload; juga lewat *Settings > Simpan Pengaturan*. |
+| `ExterCore.log` | Log kerja menu, termasuk versi menu dan versi GTA V. |
+| `ExterCore_crash.log` / `.dmp` | Hanya dibuat bila terjadi crash yang berasal dari ExterCore.dll (alamat, register, minidump). |
+
+Hapus `ExterCore.ini` untuk mengembalikan semua pengaturan ke awal, atau pakai *Settings > Reset ke Awal*.
+
+## Settings menu
+Tema warna (default Exter Hijau, 9+ preset, Rainbow), kecepatan animasi, notifikasi toggle, hotkey, simpan / muat / reset pengaturan.
+
+## Jika game di-update
+Menu memeriksa pola memori penting saat dimuat. Bila tidak ketemu, muncul pesan "versi GTA V belum didukung" dan menu dibatalkan agar game tidak crash. Pola perlu diperbarui untuk versi game baru.
+
+## Peringatan
+Gunakan di story mode atau sesi pribadi. Memakai mod menu di GTA Online melanggar aturan Rockstar dan dapat menyebabkan akun dibanned. Fitur Online/troll yang memengaruhi pemain lain sepenuhnya risiko pengguna.
+
+## Struktur
+- `src/core`     : entry point, log, config, crash handler, memory
+- `src/hooking`  : hook dan input
+- `src/game`     : native, tipe, dan enum game
+- `src/ui`       : tampilan, animasi, dan navigasi menu
+- `src/features` : fitur lokal, Story Mode, Extras
+- `src/online`   : modul Online
+- `Loader`       : Loader.exe
+- `vendor`       : library pihak ketiga (MinHook)
+
+## Lisensi
+GPL v3, lihat `LICENSE`. Dimodifikasi dari proyek asli MH-Base-v1.
+
+## Logo
+`Resources/exter_logo.png` adalah logo resmi (dipakai sebagai ikon Loader.exe; di dalam game digambar langsung di banner menu).

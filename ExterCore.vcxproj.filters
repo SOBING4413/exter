@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src"><UniqueIdentifier>{fb0b7c1c-1d6f-47bc-8469-a8410001a972}</UniqueIdentifier></Filter>
+    <Filter Include="src\core"><UniqueIdentifier>{cf4430de-cf5e-4379-a30b-64b72d6dbc32}</UniqueIdentifier></Filter>
+    <Filter Include="src\features"><UniqueIdentifier>{8f938b00-f52d-4793-8563-8958f9b1daca}</UniqueIdentifier></Filter>
+    <Filter Include="src\game"><UniqueIdentifier>{bc2b3a4d-9f17-45e4-8f1a-2539984e9bde}</UniqueIdentifier></Filter>
+    <Filter Include="src\hooking"><UniqueIdentifier>{402cfef9-b5d6-4a61-afc8-d7d4d81319a0}</UniqueIdentifier></Filter>
+    <Filter Include="src\online"><UniqueIdentifier>{7776379d-f0b0-45f2-bca6-80c57e3e2e6a}</UniqueIdentifier></Filter>
+    <Filter Include="src\ui"><UniqueIdentifier>{988e3761-e68e-4ba7-8185-76071b17f06f}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\features\StoryExtra.h"><Filter>src\features</Filter></ClInclude>
+    <ClInclude Include="src\features\StoryMode.h"><Filter>src\features</Filter></ClInclude>
+    <ClInclude Include="src\game\CrossMapping.h"><Filter>src\game</Filter></ClInclude>
+    <ClInclude Include="src\game\enums.h"><Filter>src\game</Filter></ClInclude>
+    <ClInclude Include="src\features\Extras.h"><Filter>src\features</Filter></ClInclude>
+    <ClInclude Include="src\core\Config.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\features\Features.h"><Filter>src\features</Filter></ClInclude>
+    <ClInclude Include="src\features\Functions.h"><Filter>src\features</Filter></ClInclude>
+    <ClInclude Include="src\hooking\Hooking.h"><Filter>src\hooking</Filter></ClInclude>
+    <ClInclude Include="src\hooking\InputHook.h"><Filter>src\hooking</Filter></ClInclude>
+    <ClInclude Include="src\hooking\keyboard.h"><Filter>src\hooking</Filter></ClInclude>
+    <ClInclude Include="src\core\Log.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\core\Memory.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\ui\GUI.h"><Filter>src\ui</Filter></ClInclude>
+    <ClInclude Include="src\game\nativeCaller.h"><Filter>src\game</Filter></ClInclude>
+    <ClInclude Include="src\game\NativeInvoker.h"><Filter>src\game</Filter></ClInclude>
+    <ClInclude Include="src\game\natives.h"><Filter>src\game</Filter></ClInclude>
+    <ClInclude Include="src\ui\menu.h"><Filter>src\ui</Filter></ClInclude>
+    <ClInclude Include="src\online\Online.h"><Filter>src\online</Filter></ClInclude>
+    <ClInclude Include="src\core\stdafx.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\core\targetver.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\game\types.h"><Filter>src\game</Filter></ClInclude>
+    <ClInclude Include="src\features\weapon.h"><Filter>src\features</Filter></ClInclude>
+    <ClCompile Include="src\features\StoryExtra.cpp"><Filter>src\features</Filter></ClCompile>
+    <ClCompile Include="src\features\StoryMode.cpp"><Filter>src\features</Filter></ClCompile>
+    <ClCompile Include="src\game\CrossMapping.cpp"><Filter>src\game</Filter></ClCompile>
+    <ClCompile Include="src\core\dllmain.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\features\Extras.cpp"><Filter>src\features</Filter></ClCompile>
+    <ClCompile Include="src\core\Config.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\core\Crash.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\features\Features.cpp"><Filter>src\features</Filter></ClCompile>
+    <ClCompile Include="src\features\Functions.cpp"><Filter>src\features</Filter></ClCompile>
+    <ClCompile Include="src\hooking\Hooking.cpp"><Filter>src\hooking</Filter></ClCompile>
+    <ClCompile Include="src\hooking\InputHook.cpp"><Filter>src\hooking</Filter></ClCompile>
+    <ClCompile Include="src\hooking\keyboard.cpp"><Filter>src\hooking</Filter></ClCompile>
+    <ClCompile Include="src\core\Log.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\core\Memory.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\ui\GUI.cpp"><Filter>src\ui</Filter></ClCompile>
+    <ClCompile Include="src\game\NativeInvoker.cpp"><Filter>src\game</Filter></ClCompile>
+    <ClCompile Include="src\ui\Menu.cpp"><Filter>src\ui</Filter></ClCompile>
+    <ClCompile Include="src\online\Online.cpp"><Filter>src\online</Filter></ClCompile>
+    <ClCompile Include="src\core\stdafx.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\features\weapon.cpp"><Filter>src\features</Filter></ClCompile>
+    <MASM Include="src\core\Spoof.asm"><Filter>src\core</Filter></MASM>
+  </ItemGroup>
+</Project>

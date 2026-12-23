@@ -1,0 +1,25 @@
+#include <windows.h>
+IDI_ICON1 ICON "exter.ico"
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 2,0,0,0
+ PRODUCTVERSION 2,0,0,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Exter Interactive"
+      VALUE "FileDescription", "ExterCore Loader"
+      VALUE "FileVersion", "2.0.0.0"
+      VALUE "ProductName", "ExterCore"
+      VALUE "ProductVersion", "2.0.0.0"
+      VALUE "LegalCopyright", "Exter Interactive"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
