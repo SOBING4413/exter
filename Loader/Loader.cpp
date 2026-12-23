@@ -9,6 +9,8 @@
 #include <string>
 #include <cstdio>
 #include <cwchar>
+#include <ctime>
+#include <cstdint>
 #include <cstdarg>
 
 #define LOADER_VERSION L"2.0"
@@ -212,6 +214,108 @@ static bool Is64BitProcess(HANDLE proc)
 	return !wow;
 }
 
+
+// ====================== Discord Rich Presence (IPC langsung, tanpa library) ======================
+namespace Discord {
+	static HANDLE pipe = INVALID_HANDLE_VALUE;
+
+	static std::string Utf8(const std::wstring& w)
+	{
+		if (w.empty()) return "";
+		int n = WideCharToMultiByte(CP_UTF8, 0, w.c_str(), (int)w.size(), nullptr, 0, nullptr, nullptr);
+		std::string s(n, 0);
+		WideCharToMultiByte(CP_UTF8, 0, w.c_str(), (int)w.size(), &s[0], n, nullptr, nullptr);
+		return s;
+	}
+	static std::string Esc(const std::wstring& w)
+	{
+		std::string in = Utf8(w), out;
+		for (unsigned char c : in) {
+			if (c == '"' || c == '\\') { out += '\\'; out += (char)c; }
+			else if (c < 0x20) { out += ' '; }
+			else out += (char)c;
+		}
+		return out;
+	}
+	static bool Send(int opcode, const std::string& json)
+	{
+		if (pipe == INVALID_HANDLE_VALUE) return false;
+		std::string buf(8, 0);
+		int32_t op = opcode, len = (int32_t)json.size();
+		memcpy(&buf[0], &op, 4); memcpy(&buf[4], &len, 4);
+		buf += json;
+		DWORD w = 0;
+		return WriteFile(pipe, buf.data(), (DWORD)buf.size(), &w, nullptr) && w == buf.size();
+	}
+	static bool Recv()		// baca & buang satu balasan
+	{
+		if (pipe == INVALID_HANDLE_VALUE) return false;
+		char head[8]; DWORD r = 0;
+		if (!ReadFile(pipe, head, 8, &r, nullptr) || r != 8) return false;
+		int32_t len = 0; memcpy(&len, head + 4, 4);
+		if (len < 0 || len > 65536) return false;
+		std::string body(len, 0);
+		DWORD got = 0;
+		while ((int)got < len) { DWORD x = 0; if (!ReadFile(pipe, &body[got], len - got, &x, nullptr) || !x) return false; got += x; }
+		return true;
+	}
+	static bool Connect(const std::wstring& clientId)
+	{
+		for (int i = 0; i < 10 && pipe == INVALID_HANDLE_VALUE; i++) {
+			wchar_t name[64]; swprintf_s(name, L"\\\\.\\pipe\\discord-ipc-%d", i);
+			pipe = CreateFileW(name, GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+		}
+		if (pipe == INVALID_HANDLE_VALUE) return false;
+		if (!Send(0, "{\"v\":1,\"client_id\":\"" + Esc(clientId) + "\"}") || !Recv()) { CloseHandle(pipe); pipe = INVALID_HANDLE_VALUE; return false; }
+		return true;
+	}
+	static bool SetActivity(const std::wstring& details, const std::wstring& state, const std::wstring& image, const std::wstring& imageText, long long startTs)
+	{
+		static int nonce = 0;
+		char head[160];
+		sprintf_s(head, "{\"cmd\":\"SET_ACTIVITY\",\"nonce\":\"%d\",\"args\":{\"pid\":%lu,\"activity\":{", ++nonce, GetCurrentProcessId());
+		std::string j = head;
+		j += "\"details\":\"" + Esc(details) + "\",\"state\":\"" + Esc(state) + "\"";
+		char ts[64]; sprintf_s(ts, ",\"timestamps\":{\"start\":%lld}", startTs);
+		j += ts;
+		if (!image.empty()) j += ",\"assets\":{\"large_image\":\"" + Esc(image) + "\",\"large_text\":\"" + Esc(imageText) + "\"}";
+		j += "}}}";
+		return Send(1, j) && Recv();
+	}
+	static void Clear()
+	{
+		if (pipe == INVALID_HANDLE_VALUE) return;
+		char j[128]; sprintf_s(j, "{\"cmd\":\"SET_ACTIVITY\",\"nonce\":\"x\",\"args\":{\"pid\":%lu}}", GetCurrentProcessId());
+		Send(1, j); Recv();
+		CloseHandle(pipe); pipe = INVALID_HANDLE_VALUE;
+	}
+
+	struct Cfg { bool enabled = true; std::wstring clientId, details, state, image, imageText; };
+
+	// baca ExterCoreLoader.ini (dibuat otomatis kalau belum ada)
+	static Cfg LoadCfg(const std::wstring& dir)
+	{
+		std::wstring ini = dir + L"ExterCoreLoader.ini";
+		if (GetFileAttributesW(ini.c_str()) == INVALID_FILE_ATTRIBUTES) {
+			WritePrivateProfileStringW(L"Discord", L"Enabled", L"1", ini.c_str());
+			WritePrivateProfileStringW(L"Discord", L"ClientId", L"1363126829833130004", ini.c_str());
+			WritePrivateProfileStringW(L"Discord", L"Details", L"ExterCore - GTA V", ini.c_str());
+			WritePrivateProfileStringW(L"Discord", L"State", L"by Exter Interactive", ini.c_str());
+			WritePrivateProfileStringW(L"Discord", L"LargeImage", L"exter_logo", ini.c_str());
+			WritePrivateProfileStringW(L"Discord", L"LargeText", L"ExterCore", ini.c_str());
+		}
+		auto rd = [&](const wchar_t* k, const wchar_t* d) { wchar_t b[256]; GetPrivateProfileStringW(L"Discord", k, d, b, 256, ini.c_str()); return std::wstring(b); };
+		Cfg c;
+		c.enabled = GetPrivateProfileIntW(L"Discord", L"Enabled", 1, ini.c_str()) != 0;
+		c.clientId = rd(L"ClientId", L"1363126829833130004");
+		c.details = rd(L"Details", L"ExterCore - GTA V");
+		c.state = rd(L"State", L"by Exter Interactive");
+		c.image = rd(L"LargeImage", L"exter_logo");
+		c.imageText = rd(L"LargeText", L"ExterCore");
+		return c;
+	}
+}
+
 static int Pause(int code)
 {
 	OutC(C_GRAY, L"\r\n  Tekan tombol apa saja untuk menutup...\r\n");
@@ -237,10 +341,11 @@ int wmain(int argc, wchar_t** argv)
 	SetupConsole();
 	Banner();
 
-	int extraDelay = 8; bool eject = false;
+	int extraDelay = 8; bool eject = false; bool noDiscord = false;
 	for (int i = 1; i < argc; i++) {
 		if (!_wcsicmp(argv[i], L"--delay") && i + 1 < argc) extraDelay = _wtoi(argv[++i]);
 		else if (!_wcsicmp(argv[i], L"--eject")) eject = true;
+		else if (!_wcsicmp(argv[i], L"--no-discord")) noDiscord = true;
 	}
 	if (extraDelay < 0) extraDelay = 0;
 	if (extraDelay > 120) extraDelay = 120;
@@ -250,6 +355,7 @@ int wmain(int argc, wchar_t** argv)
 	std::wstring dir(self);
 	dir = dir.substr(0, dir.find_last_of(L"\\/") + 1);
 	std::wstring dll = dir + L"ExterCore.dll";
+	Discord::LoadCfg(dir);		// buat ExterCoreLoader.ini (pengaturan Discord) kalau belum ada
 
 	if (GetFileAttributesW(dll.c_str()) == INVALID_FILE_ATTRIBUTES) {
 		Box(C_RED, L"ExterCore.dll tidak ditemukan", L"Taruh Loader.exe satu folder dengan ExterCore.dll");
@@ -324,7 +430,35 @@ int wmain(int argc, wchar_t** argv)
 			L"Unload      :  tombol  Delete",
 			L"File        :  ExterCore.ini  /  ExterCore.log");
 		OutC(C_GRAY, L"\r\n   ExterCore © "); OutC(C_YELLOW, BRAND); OutC(C_GRAY, L"  -  gunakan dengan bijak\r\n");
-		Sleep(5000);
+
+		// ---- Discord Rich Presence: aktif selama loader terbuka dan game berjalan ----
+		Discord::Cfg dc = Discord::LoadCfg(dir);
+		if (noDiscord || !dc.enabled) { Sleep(5000); return 0; }
+		if (dc.clientId.empty()) {
+			Say(C_YELLOW, L"DISCORD", L"Rich Presence nonaktif: isi ClientId di ExterCoreLoader.ini");
+			Sleep(6000); return 0;
+		}
+		if (!Discord::Connect(dc.clientId)) {
+			Say(C_YELLOW, L"DISCORD", L"Discord tidak terdeteksi (buka aplikasi Discord desktop dulu). Lanjut tanpa presence.");
+			Sleep(6000); return 0;
+		}
+		long long startTs = (long long)time(nullptr);
+		Discord::SetActivity(dc.details, dc.state, dc.image, dc.imageText, startTs);
+		Say(C_GREEN, L"DISCORD", L"Rich Presence aktif. Biarkan jendela ini terbuka selama bermain.");
+		HANDLE hp = OpenProcess(SYNCHRONIZE, FALSE, pid);
+		DWORD tick = 0;
+		while (hp && WaitForSingleObject(hp, 1000) == WAIT_TIMEOUT) {
+			if (++tick % 20 == 0) {		// perbarui tiap 20 detik; sambung ulang kalau Discord ditutup
+				if (!Discord::SetActivity(dc.details, dc.state, dc.image, dc.imageText, startTs)) {
+					Discord::Clear();
+					if (Discord::Connect(dc.clientId)) Discord::SetActivity(dc.details, dc.state, dc.image, dc.imageText, startTs);
+				}
+			}
+		}
+		if (hp) CloseHandle(hp);
+		Discord::Clear();
+		Say(C_GRAY, L"INFO", L"Game ditutup. Presence dihapus.");
+		Sleep(1500);
 		return 0;
 	}
 	Box(C_RED, L"DLL gagal dimuat", L"Cek ExterCore.log di folder ini", L"Coba:  Loader.exe --delay 20");

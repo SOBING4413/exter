@@ -23,6 +23,14 @@ Mod menu untuk GTA V (single player). Dibangun di atas basis MinHook + native in
 
 Opsi Loader: `Loader.exe --delay 15` (tambah waktu tunggu), `Loader.exe --eject` (lepas DLL dari game).
 
+## Discord Rich Presence (opsional)
+Loader bisa menampilkan status "ExterCore - GTA V" di profil Discord kamu selama game berjalan.
+1. Buka https://discord.com/developers/applications, buat Application baru (namanya akan tampil sebagai "Playing ...").
+2. Salin **Application ID** ke `ExterCoreLoader.ini` pada baris `ClientId=` (file dibuat otomatis di folder Loader.exe; sudah terisi ID bawaan Exter).
+3. (Opsional) Di *Rich Presence > Art Assets* unggah gambar dengan nama `exter_logo` agar muncul sebagai ikon.
+4. Buka aplikasi Discord desktop, lalu jalankan Loader. Biarkan jendela Loader terbuka selama bermain; presence hilang otomatis saat game ditutup.
+Matikan dengan `Enabled=0` di ini atau jalankan `Loader.exe --no-discord`. Teks bisa diubah lewat `Details=` dan `State=`.
+
 ## File yang dibuat otomatis (di folder DLL)
 | File | Isi |
 |---|---|

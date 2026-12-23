@@ -84,3 +84,6 @@ Catatan: belum dikompilasi (tidak ada MSVC di sini). Build dengan Visual Studio 
 Baru: Spawn Vehicle (9 kategori, ~130 kendaraan, opsi masuk/max upgrade), Tint & Attachment senjata, Teleport Lokasi Populer (16) + 5 Slot Posisi (tersimpan di config), Skin Changer (20), Slow Motion, Jam Berjalan Cepat, Kecepatan NoClip, Overlay (FPS, km/h, koordinat), Profil Pengaturan (3 slot).
 Duplikat dihapus dari menu (kode tetap ada): Player Invincible (sama dengan Godmode), Heal/Armor di Online Self (sama dengan Fix player), Teleport To Waypoint & Save/Load Position di Online Self, menu Online Weapon digabung ke Weapons, Rainbow Menu ganda di Settings, toggle Show Coordinates ganda di Extras: Misc.
 Perbaikan: Pull From Sky sebelumnya malah menaikkan pemain +50, sekarang menurunkan ke tanah.
+
+## Discord Rich Presence (Loader)
+- Presence lewat IPC Discord langsung (tanpa library). Pengaturan di ExterCoreLoader.ini (ClientId, Details, State, LargeImage). Loader tetap terbuka selama game berjalan; --no-discord untuk mematikan.
