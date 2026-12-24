@@ -66,6 +66,14 @@ enum SubMenus { //Add Sub Menus in here
 	ProfileMenu,
 	LuaScriptsMenu,
 	LuaScriptMenu,
+	QuickSearchMenu,
+	QuickFavMenu,
+	QuickCatalogMenu,
+	PlusVehicleMenu,
+	PlusAnimMenu,
+	PlusWorldMenu,
+	PlusHudMenu,
+	ThemeEditorMenu,
 };
 
 // toggle

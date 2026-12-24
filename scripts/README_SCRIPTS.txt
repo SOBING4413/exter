@@ -3,6 +3,9 @@ SKRIP LUA EXTERCORE
 Taruh file .lua di folder ini. Di game: Menu Utama > Lua Scripts (paling bawah).
 "Muat Ulang Semua Skrip" memuat ulang tanpa restart. Skrip yang error 5x dinonaktifkan otomatis.
 
+Pengaturan toggle/angka tiap skrip tersimpan otomatis di scripts\settings.ini.
+Pesan error menampilkan nama file dan nomor baris (mis. contoh.lua:12).
+
 API
   script.info(nama, penulis)            nama tampil di menu
   script.on_tick(fn)                    dipanggil tiap frame
@@ -19,6 +22,7 @@ API
   game.velocity() -> x,y,z              game.set_velocity(x,y,z)
   game.is_running() is_sprinting() is_jumping() is_swimming()
   game.give_weapon("WEAPON_PISTOL", ammo)   game.refill_ammo()
+  game.spawn_vehicle("adder") -> true/false
   game.set_weather("CLEAR")             game.set_time(jam, menit)
   game.key_down(vk)  game.key_pressed(vk)   (kode tombol Windows, mis. 0x75 = F6)
   util.log(teks)  util.now_ms()

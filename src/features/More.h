@@ -20,6 +20,7 @@ namespace More {
 	void RegisterConfig();			// daftarkan pengaturan ke Config
 	void Shutdown();				// kembalikan time scale dll saat unload
 
+	bool SpawnVehicleByModel(const char* model);	// dipakai skrip Lua; false bila model tidak valid
 	extern float NoClipSpeed;
 	extern bool AutoArmor;			// armor otomatis terisi saat < 50
 	extern bool AutoTPWaypoint;		// teleport otomatis ke waypoint saat dipasang

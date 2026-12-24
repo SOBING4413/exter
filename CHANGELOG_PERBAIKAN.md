@@ -94,3 +94,6 @@ Tidak dipindahkan: troll ke pemain lain dan "Service Transactions".
 
 ## Dukungan skrip Lua
 Modul `features/LuaHost` (Lua 5.4, state terpisah per skrip, sandbox, batas instruksi 3 juta dan memori 64 MB, auto-nonaktif setelah 5 error). Submenu "Lua Scripts" di paling bawah Menu Utama. `Build.bat` mengunduh Lua dan menyalin folder `scripts`. Contoh: `scripts/ultimate_tool.lua`.
+
+## v3.0: pencarian, favorit, fitur baru, tema (juga memuat dukungan Lua dan port skrip)
+Modul baru `features/Quick` (katalog 90+ entri: menu, toggle, aksi; pencarian multi-kata; favorit tersimpan per label) dan `features/Plus` (drift, neon, animasi, gaya jalan, freecam, kepadatan, hujan/angin, overlay HUD, crosshair, editor warna). Lua: persist pengaturan, spawn_vehicle, error ringkas. Loader: cek versi game. Nitro tidak ditambahkan karena sudah ada "Speed Boost (hold Shift)".

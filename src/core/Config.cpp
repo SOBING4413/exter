@@ -92,6 +92,8 @@ void Config::Init(HMODULE hModule)
 	Bind("Extras", "HideRadar", &Extras::HideRadar);
 	Bind("Extras", "ShowCoords", &Extras::ShowCoords);
 	More::RegisterConfig();
+	Plus::RegisterConfig();
+	Quick::RegisterConfig();
 }
 
 static bool LoadFrom(const std::string& file);

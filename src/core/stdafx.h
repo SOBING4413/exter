@@ -49,7 +49,7 @@
 #include <ShlObj_core.h>
 
 #define Mod_Menu_Name "ExterCore"
-#define Mod_Menu_Version "2.0"
+#define Mod_Menu_Version "3.0"
 extern std::string Menu_Path;
 
 // Additional Header Files:
@@ -77,6 +77,8 @@ extern std::string Menu_Path;
 #include "Extras.h"
 #include "More.h"
 #include "LuaHost.h"
+#include "Plus.h"
+#include "Quick.h"
 #include "Config.h"
 #include "weapon.h"
 #include "Online.h"

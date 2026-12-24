@@ -112,6 +112,7 @@ void main()
 		Extras::Loop();
 		More::Loop();
 		LuaHost::Loop();
+		Plus::Loop();
 
 		// Features:: (rainbow menu dll)
 		Features::UpdateLoop();
@@ -143,6 +144,8 @@ void main()
 			Menu::MenuOption("Online", HubOnline);
 			Menu::MenuOption("Protections", ProtectionMenu);
 			Menu::MenuOption("Settings", Settings);
+			Menu::MenuOption(Menu::Tools::StringToChar(std::string("~y~Favorit ~c~(") + std::to_string(Quick::FavCount()) + ")"), QuickFavMenu);
+			Menu::MenuOption("~y~Cari Fitur", QuickSearchMenu);
 			Menu::MenuOption(Menu::Tools::StringToChar(std::string("~g~Lua Scripts ~c~(") + std::to_string(LuaHost::Count()) + ")"), LuaScriptsMenu);
 		}
 		break;
@@ -155,6 +158,7 @@ void main()
 			Menu::MenuOption("Self Options", OnlineSelfMenu);
 			Menu::MenuOption("Extras: Self", ExtrasSelfMenu);
 			Menu::MenuOption("Skin Changer", SkinMenu);
+			Menu::MenuOption("Animasi & Gaya Jalan", PlusAnimMenu);
 		}
 		break;
 		case HubVehicle:
@@ -163,6 +167,7 @@ void main()
 			Menu::MenuOption("Spawn Vehicle", VehicleSpawnMenu);
 			Menu::MenuOption("Vehicle Options", OnlineVehicleMenu);
 			Menu::MenuOption("Extras: Vehicle", ExtrasVehicleMenu);
+			Menu::MenuOption("Drift & Neon", PlusVehicleMenu);
 		}
 		break;
 		case HubWorld:
@@ -172,6 +177,7 @@ void main()
 			Menu::MenuOption("Time & Speed", TimeSpeedMenu);
 			Menu::MenuOption("Extras: World", ExtrasWorldMenu);
 			Menu::MenuOption("Extras: Misc", ExtrasMiscMenu);
+			Menu::MenuOption("Kamera & Cuaca Lanjutan", PlusWorldMenu);
 		}
 		break;
 		case HubStory:
@@ -486,6 +492,7 @@ void main()
 			Menu::Toggle("Scrollbar", Menu::Settings::scrollbar);
 			Menu::MenuOption("Tema Warna", ThemeMenu);
 			Menu::MenuOption("Overlay Info", OverlayMenu);
+			Menu::MenuOption("HUD & Crosshair", PlusHudMenu);
 			Menu::MenuOption("Profil Pengaturan", ProfileMenu);
 			Menu::MenuOption("Hotkey", HotkeyMenu);
 			{
@@ -519,6 +526,14 @@ void main()
 		case OverlayMenu:        More::DrawOverlay(); break;
 		case ProfileMenu:        More::DrawProfiles(); break;
 		case LuaScriptsMenu:     LuaHost::DrawScriptList(); break;
+		case QuickSearchMenu:    Quick::DrawSearch(); break;
+		case QuickFavMenu:       Quick::DrawFavorites(); break;
+		case QuickCatalogMenu:   Quick::DrawCatalog(); break;
+		case PlusVehicleMenu:    Plus::DrawVehicle(); break;
+		case PlusAnimMenu:       Plus::DrawAnim(); break;
+		case PlusWorldMenu:      Plus::DrawWorld(); break;
+		case PlusHudMenu:        Plus::DrawHud(); break;
+		case ThemeEditorMenu:    Plus::DrawThemeEditor(); break;
 		case LuaScriptMenu:      LuaHost::DrawScript(); break;
 #pragma endregion Fitur Tambahan v2
 
@@ -530,7 +545,8 @@ void main()
 			static const Theme themes[] = {
 				{ "~g~Exter Hijau (Default)", 21, 174, 112 }, { "~r~Merah", 100, 0, 0 }, { "~b~Biru Laut", 0, 70, 170 }, { "~p~Ungu", 90, 20, 150 },
 				{ "~g~Hijau Zamrud", 0, 120, 60 }, { "~o~Oranye", 190, 90, 0 }, { "~y~Emas", 170, 140, 20 },
-				{ "~c~Abu Gelap", 60, 60, 70 }, { "Pink", 200, 40, 120 }, { "Cyan", 0, 150, 160 }
+				{ "~c~Abu Gelap", 60, 60, 70 }, { "Pink", 200, 40, 120 }, { "Cyan", 0, 150, 160 },
+				{ "~p~Cyberpunk", 230, 20, 130 }, { "~o~Sunset", 255, 94, 58 }, { "~b~Ice", 90, 190, 240 }, { "~g~Lime Neon", 120, 235, 40 }, { "~c~Monokrom", 165, 165, 170 }
 			};
 			for (const Theme& t : themes) {
 				if (Menu::Option(t.name)) {
@@ -539,6 +555,7 @@ void main()
 					Menu::Settings::scroller = { t.r, t.g, t.b, 150 };
 				}
 			}
+			Menu::MenuOption("~y~Editor Warna (RGB & Transparansi)", ThemeEditorMenu);
 			Menu::Toggle("Rainbow Menu", Features::rainbowmenu);
 		}
 		break;

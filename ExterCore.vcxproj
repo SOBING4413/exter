@@ -99,6 +99,8 @@
     <ClInclude Include="src\core\Config.h" />
     <ClInclude Include="src\features\More.h" />
     <ClInclude Include="src\features\LuaHost.h" />
+    <ClInclude Include="src\features\Plus.h" />
+    <ClInclude Include="src\features\Quick.h" />
     <ClInclude Include="src\features\Features.h" />
     <ClInclude Include="src\features\Functions.h" />
     <ClInclude Include="src\hooking\Hooking.h" />
@@ -133,6 +135,8 @@
     <ClCompile Include="src\core\Config.cpp" />
     <ClCompile Include="src\features\More.cpp" />
     <ClCompile Include="src\features\LuaHost.cpp" />
+    <ClCompile Include="src\features\Plus.cpp" />
+    <ClCompile Include="src\features\Quick.cpp" />
     <ClCompile Include="src\core\Crash.cpp" />
     <ClCompile Include="src\features\Features.cpp" />
     <ClCompile Include="src\features\Functions.cpp" />

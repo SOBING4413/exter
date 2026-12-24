@@ -198,6 +198,14 @@ namespace More {
 		Note("~g~Amunisi penuh");
 	}
 
+	bool SpawnVehicleByModel(const char* model)
+	{
+		Hash m = GAMEPLAY::GET_HASH_KEY((char*)model);
+		if (!STREAMING::IS_MODEL_IN_CDIMAGE(m) || !STREAMING::IS_MODEL_A_VEHICLE(m)) return false;
+		SpawnModel(model);
+		return true;
+	}
+
 	void RegisterConfig()
 	{
 		Config::Bind("More", "AutoArmor", &AutoArmor);

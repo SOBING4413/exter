@@ -12,8 +12,9 @@
 #include <ctime>
 #include <cstdint>
 #include <cstdarg>
+#pragma comment(lib, "version.lib")
 
-#define LOADER_VERSION L"2.0"
+#define LOADER_VERSION L"3.0"
 #define BRAND L"Exter Interactive"
 
 // ====================== UI konsol ======================
@@ -316,6 +317,22 @@ namespace Discord {
 	}
 }
 
+// Versi GTA5.exe yang sedang berjalan (info saja; tidak mengubah apa pun)
+static std::wstring GameVersion(HANDLE proc)
+{
+	wchar_t path[MAX_PATH] = {}; DWORD n = MAX_PATH;
+	if (!QueryFullProcessImageNameW(proc, 0, path, &n)) return L"";
+	DWORD dummy = 0, size = GetFileVersionInfoSizeW(path, &dummy);
+	if (!size) return L"";
+	std::string data(size, '\0');
+	if (!GetFileVersionInfoW(path, 0, size, &data[0])) return L"";
+	VS_FIXEDFILEINFO* ffi = nullptr; UINT len = 0;
+	if (!VerQueryValueW(&data[0], L"\\", (LPVOID*)&ffi, &len) || !ffi) return L"";
+	wchar_t out[64];
+	swprintf(out, 64, L"%u.%u.%u.%u", HIWORD(ffi->dwFileVersionMS), LOWORD(ffi->dwFileVersionMS), HIWORD(ffi->dwFileVersionLS), LOWORD(ffi->dwFileVersionLS));
+	return out;
+}
+
 static int Pause(int code)
 {
 	OutC(C_GRAY, L"\r\n  Tekan tombol apa saja untuk menutup...\r\n");
@@ -381,6 +398,17 @@ int wmain(int argc, wchar_t** argv)
 		return Pause(1);
 	}
 	if (!Is64BitProcess(proc)) { CloseHandle(proc); Box(C_RED, L"Proses game bukan 64-bit"); return Pause(1); }
+
+	{
+		// Versi yang sudah diuji. Versi lain tetap dicoba, tetapi pattern bisa tidak cocok.
+		static const wchar_t* kTested = L"1.0.3889.0";
+		std::wstring gv = GameVersion(proc);
+		if (!gv.empty())
+		{
+			if (gv == kTested) Say(C_GREEN, L"OK", L"Versi game %s  (sudah diuji)", gv.c_str());
+			else Say(C_YELLOW, L"WARN", L"Versi game %s  (diuji di %s) - menu mungkin tidak kompatibel", gv.c_str(), kTested);
+		}
+	}
 
 	if (eject) {
 		HMODULE m = FindModule(pid, L"ExterCore.dll");

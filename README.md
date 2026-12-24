@@ -1,4 +1,4 @@
-# ExterCore v2.0
+# ExterCore v3.0
 
 Mod menu untuk GTA V (single player). Dibangun di atas basis MinHook + native invoker.
 
@@ -71,3 +71,11 @@ GPL v3, lihat `LICENSE`. Dimodifikasi dari proyek asli MH-Base-v1.
 ## Skrip Lua (seperti YimMenu)
 Taruh file `.lua` di folder `scripts` (di samping `ExterCore.dll`). Di game, **Menu Utama > Lua Scripts** (paling bawah) otomatis berisi satu submenu per skrip. Tersedia "Muat Ulang Semua Skrip" tanpa restart game. `Build.bat` mengunduh Lua 5.4.7 otomatis sekali (butuh internet); tanpa Lua, DLL tetap jalan tanpa fitur skrip. Daftar API dan contoh: `scripts\README_SCRIPTS.txt`, `scripts\ultimate_tool.lua`.
 Skrip berjalan di sandbox (tanpa akses file/OS, ada batas instruksi dan memori), dan API hanya untuk diri sendiri, kendaraan, dan dunia lokal.
+
+## Pembaruan v3
+- **Cari Fitur** dan **Favorit** (Menu Utama, di atas Lua Scripts): cari dengan kata kunci (mis. "neon", "teleport"), lalu tandai fitur favorit lewat Favorit > Kelola Favorit. Favorit tersimpan di config.
+- **Drift & Neon** (Vehicle), **Animasi & Gaya Jalan** (Player), **Kamera & Cuaca Lanjutan** (World: Freecam, kepadatan lalu lintas/pejalan, hujan, angin).
+- **HUD & Crosshair** (Settings): arah mata angin, jam game, jarak waypoint, crosshair kustom.
+- **Tema**: 5 preset baru (Cyberpunk, Sunset, Ice, Lime Neon, Monokrom) dan **Editor Warna** (RGB + transparansi panel).
+- **Lua**: pengaturan toggle/angka skrip tersimpan otomatis, `game.spawn_vehicle`, pesan error dengan nomor baris.
+- **Loader**: menampilkan versi GTA V dan memperingatkan bila berbeda dari versi yang diuji (1.0.3889.0).

@@ -73,18 +73,44 @@ namespace LuaHost {
 			std::deque<Entry> entries;
 		};
 
+		std::string ScriptsDir() { return Config::Dir() + "scripts\\"; }
 		std::deque<Script> g_scripts;
 		bool g_loaded = false;
 		int g_selected = -1;
 		bool g_keyPrev[256] = {};
 		bool g_keyNow[256] = {};
 
-		std::string ScriptsDir() { return Config::Dir() + "scripts\\"; }
 
 		void Note(const std::string& s)
 		{
 			std::string t = s;
 			notifyleft(&t[0]);
+		}
+
+		// hilangkan path folder dari pesan error supaya ringkas: "contoh.lua:12: ..."
+		std::string Short(std::string m)
+		{
+			std::string d = ScriptsDir();
+			for (size_t p; (p = m.find(d)) != std::string::npos; ) m.erase(p, d.size());
+			return m;
+		}
+
+		// ---------- penyimpanan pengaturan skrip (scripts\settings.ini) ----------
+		std::string SettingsPath() { return ScriptsDir() + "settings.ini"; }
+		std::string SKey(const std::string& label)
+		{
+			std::string k = label;
+			for (char& c : k) if (c == '=' || c == '[' || c == ']' || c == ';') c = '_';
+			return k;
+		}
+		const int kNoSaved = -2147483647;
+		int LoadSaved(const Script& s, const Entry& e)
+		{
+			return (int)GetPrivateProfileIntA(s.file.c_str(), SKey(e.label).c_str(), kNoSaved, SettingsPath().c_str());
+		}
+		void SaveValue(const Script& s, const Entry& e, int v)
+		{
+			WritePrivateProfileStringA(s.file.c_str(), SKey(e.label).c_str(), std::to_string(v).c_str(), SettingsPath().c_str());
 		}
 
 		// ---------- allocator dengan batas ----------
@@ -141,7 +167,7 @@ namespace LuaHost {
 			bool ok = (rc == LUA_OK);
 			if (!ok)
 			{
-				std::string msg = lua_tostring(L, -1) ? lua_tostring(L, -1) : "error";
+				std::string msg = Short(lua_tostring(L, -1) ? lua_tostring(L, -1) : "error");
 				lua_pop(L, 1);
 				Log::Error("[Lua] %s: %s", s.name.c_str(), msg.c_str());
 				if (msg.size() > 70) msg = msg.substr(0, 70) + "...";
@@ -306,6 +332,11 @@ namespace LuaHost {
 			}
 			return 0;
 		}
+		int g_spawn_vehicle(lua_State* L)
+		{
+			lua_pushboolean(L, More::SpawnVehicleByModel(luaL_checkstring(L, 1)));
+			return 1;
+		}
 		int g_set_weather(lua_State* L)
 		{
 			std::string n = luaL_checkstring(L, 1);
@@ -352,7 +383,7 @@ namespace LuaHost {
 				{"velocity", g_velocity}, {"set_velocity", g_set_velocity},
 				{"is_running", g_is_running}, {"is_sprinting", g_is_sprinting}, {"is_jumping", g_is_jumping}, {"is_swimming", g_is_swimming},
 				{"give_weapon", g_give_weapon}, {"refill_ammo", g_refill_ammo},
-				{"set_weather", g_set_weather}, {"set_time", g_set_time},
+				{"spawn_vehicle", g_spawn_vehicle}, {"set_weather", g_set_weather}, {"set_time", g_set_time},
 				{"key_down", g_key_down}, {"key_pressed", g_key_pressed}, {nullptr, nullptr} };
 			static const luaL_Reg utilFns[] = { {"log", u_log}, {"now_ms", u_now}, {nullptr, nullptr} };
 			Reg(L, "menu", menuFns); Reg(L, "script", scriptFns); Reg(L, "game", gameFns); Reg(L, "util", utilFns);
@@ -398,12 +429,32 @@ namespace LuaHost {
 			if (rc == LUA_OK) rc = lua_pcall(L, 0, 0, h);
 			if (rc != LUA_OK)
 			{
-				s.loadError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "error";
+				s.loadError = Short(lua_tostring(L, -1) ? lua_tostring(L, -1) : "error");
 				lua_pop(L, 1);
 				s.disabled = true;
 				Log::Error("[Lua] gagal memuat %s: %s", fname.c_str(), s.loadError.c_str());
 			}
-			else Log::Msg("[Lua] dimuat: %s (%d menu)", s.name.c_str(), (int)s.entries.size());
+			else
+			{
+				Log::Msg("[Lua] dimuat: %s (%d menu)", s.name.c_str(), (int)s.entries.size());
+				// pulihkan pengaturan tersimpan (toggle / angka) dan beri tahu skrip
+				for (Entry& e : s.entries)
+				{
+					if (e.type != LE_TOGGLE && e.type != LE_INT) continue;
+					int sv = LoadSaved(s, e);
+					if (sv == kNoSaved) continue;
+					if (e.type == LE_TOGGLE)
+					{
+						bool on = sv != 0;
+						if (on != e.on) { e.on = on; CallRef(s, e.ref, 1, e.on, 0); }
+					}
+					else
+					{
+						sv = std::max(e.mn, std::min(e.mx, sv));
+						if (sv != e.val) { e.val = sv; CallRef(s, e.ref, 2, false, e.val); }
+					}
+				}
+			}
 			lua_settop(L, 0);
 		}
 
@@ -517,14 +568,14 @@ namespace LuaHost {
 			{
 				bool prev = e.on;
 				Menu::Toggle(e.label.c_str(), e.on);
-				if (e.on != prev) CallRef(s, e.ref, 1, e.on, 0);
+				if (e.on != prev) { SaveValue(s, e, e.on ? 1 : 0); CallRef(s, e.ref, 1, e.on, 0); }
 				break;
 			}
 			case LE_INT:
 			{
 				int prev = e.val;
 				Menu::Int(e.label.c_str(), e.val, e.mn, e.mx);
-				if (e.val != prev) CallRef(s, e.ref, 2, false, e.val);
+				if (e.val != prev) { SaveValue(s, e, e.val); CallRef(s, e.ref, 2, false, e.val); }
 				break;
 			}
 			}
