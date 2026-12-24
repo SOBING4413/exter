@@ -124,7 +124,8 @@ namespace More {
 			{"Bolingbroke Prison", 1700.0f, 2605.0f, 45.6f}, {"Paleto Bay", -275.5f, 6635.0f, 7.5f},
 			{"Michael's House", -813.6f, 178.5f, 72.2f}, {"Trevor's Trailer", 1973.0f, 3816.0f, 33.4f},
 			{"Aircraft Carrier", 3069.0f, -4632.0f, 15.3f}, {"Del Perro Pier", -1850.0f, -1230.0f, 13.0f},
-			{"Pelabuhan Los Santos", 1200.0f, -3100.0f, 6.0f}, {"Grove Street", 126.2f, -1930.0f, 21.4f}
+			{"Pelabuhan Los Santos", 1200.0f, -3100.0f, 6.0f}, {"Grove Street", 126.2f, -1930.0f, 21.4f},
+			{"Diamond Casino (depan)", 925.3f, 46.8f, 81.1f}, {"Ammu-Nation (kota)", 21.0f, -1106.0f, 29.8f}
 		};
 		void TeleportTo(float x, float y, float z, const char* label)
 		{
@@ -162,8 +163,45 @@ namespace More {
 		float fpsSmooth = 60.0f;
 	}
 
+	bool AutoArmor = false;
+	bool AutoTPWaypoint = false;
+
+	void TeleportToObjective()
+	{
+		// blip objective misi: sprite 1 (warna kuning/hijau misi) atau bendera finis (38)
+		static const int kSprites[] = { 1, 38 };
+		for (int sp : kSprites)
+		{
+			for (Blip b = UI::GET_FIRST_BLIP_INFO_ID(sp); UI::DOES_BLIP_EXIST(b); b = UI::GET_NEXT_BLIP_INFO_ID(sp))
+			{
+				int col = UI::GET_BLIP_COLOUR(b);
+				if (sp == 1 && col != 5 && col != 66 && col != 60) continue;
+				Vector3 p = UI::GET_BLIP_INFO_ID_COORD(b);
+				if (p.x == 0.0f && p.y == 0.0f) continue;
+				float gz = 0.0f;
+				if (GAMEPLAY::GET_GROUND_Z_FOR_3D_COORD(p.x, p.y, 1000.0f, &gz, 0)) p.z = gz + 1.0f; else p.z += 5.0f;
+				TeleportTo(p.x, p.y, p.z, "Objective");
+				return;
+			}
+		}
+		Note("~y~Objective tidak ditemukan");
+	}
+
+	void RefillCurrentAmmo()
+	{
+		Ped me = PLAYER::PLAYER_PED_ID();
+		Hash w = CurWeapon();
+		if (!w || w == 0xA2719263) { Note("~r~Pegang senjata dulu"); return; }
+		int mx = 0;
+		if (WEAPON::GET_MAX_AMMO(me, w, &mx) && mx > 0) WEAPON::SET_PED_AMMO(me, w, mx);
+		else WEAPON::SET_PED_AMMO(me, w, 9999);
+		Note("~g~Amunisi penuh");
+	}
+
 	void RegisterConfig()
 	{
+		Config::Bind("More", "AutoArmor", &AutoArmor);
+		Config::Bind("More", "AutoTPWaypoint", &AutoTPWaypoint);
 		Config::Bind("More", "NoClipSpeed", &NoClipSpeed);
 		Config::Bind("More", "SpawnWarp", &SpawnWarp);
 		Config::Bind("More", "SpawnUpgrade", &SpawnUpgrade);
@@ -190,6 +228,24 @@ namespace More {
 	void Loop()
 	{
 		if (!Mod_running) { Shutdown(); return; }
+
+		if (AutoArmor)
+		{
+			Ped me = PLAYER::PLAYER_PED_ID();
+			if (PED::GET_PED_ARMOUR(me) < 50 && !ENTITY::IS_ENTITY_DEAD(me)) PED::SET_PED_ARMOUR(me, 100);
+		}
+		if (AutoTPWaypoint && UI::IS_WAYPOINT_ACTIVE())
+		{
+			static DWORD lastTp = 0;
+			DWORD now = GetTickCount();
+			if (now - lastTp > 3000)
+			{
+				Vector3 w = get_blip_marker();
+				Vector3 me = ENTITY::GET_ENTITY_COORDS(PLAYER::PLAYER_PED_ID(), true);
+				float dx = w.x - me.x, dy = w.y - me.y;
+				if ((w.x != 0.0f || w.y != 0.0f) && dx * dx + dy * dy > 2500.0f) { teleport_to_marker(); lastTp = now; }
+			}
+		}
 
 		if (clockIdx < 0 || clockIdx > 3) clockIdx = 1;
 		if (FastClock) TIME::ADD_TO_CLOCK_TIME(0, 0, kClockStep[clockIdx]);

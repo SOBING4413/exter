@@ -76,6 +76,7 @@ extern std::string Menu_Path;
 #include "Features.h"
 #include "Extras.h"
 #include "More.h"
+#include "LuaHost.h"
 #include "Config.h"
 #include "weapon.h"
 #include "Online.h"

@@ -61,7 +61,7 @@
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;_USRDLL;WIN32_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)src\core;$(ProjectDir)src\hooking;$(ProjectDir)src\game;$(ProjectDir)src\ui;$(ProjectDir)src\features;$(ProjectDir)src\online;$(ProjectDir)src\net;$(ProjectDir)vendor\MinHook\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src\core;$(ProjectDir)src\hooking;$(ProjectDir)src\game;$(ProjectDir)src\ui;$(ProjectDir)src\features;$(ProjectDir)src\online;$(ProjectDir)src\net;$(ProjectDir)vendor\MinHook\include;$(ProjectDir)vendor\lua\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp14</LanguageStandard>
     </ClCompile>
     <Link>
@@ -79,7 +79,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <PreprocessorDefinitions>NDEBUG;_WINDOWS;_USRDLL;WIN32_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)src\core;$(ProjectDir)src\hooking;$(ProjectDir)src\game;$(ProjectDir)src\ui;$(ProjectDir)src\features;$(ProjectDir)src\online;$(ProjectDir)src\net;$(ProjectDir)vendor\MinHook\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src\core;$(ProjectDir)src\hooking;$(ProjectDir)src\game;$(ProjectDir)src\ui;$(ProjectDir)src\features;$(ProjectDir)src\online;$(ProjectDir)src\net;$(ProjectDir)vendor\MinHook\include;$(ProjectDir)vendor\lua\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -98,6 +98,7 @@
     <ClInclude Include="src\features\Extras.h" />
     <ClInclude Include="src\core\Config.h" />
     <ClInclude Include="src\features\More.h" />
+    <ClInclude Include="src\features\LuaHost.h" />
     <ClInclude Include="src\features\Features.h" />
     <ClInclude Include="src\features\Functions.h" />
     <ClInclude Include="src\hooking\Hooking.h" />
@@ -131,6 +132,7 @@
     <ClCompile Include="src\features\Extras.cpp" />
     <ClCompile Include="src\core\Config.cpp" />
     <ClCompile Include="src\features\More.cpp" />
+    <ClCompile Include="src\features\LuaHost.cpp" />
     <ClCompile Include="src\core\Crash.cpp" />
     <ClCompile Include="src\features\Features.cpp" />
     <ClCompile Include="src\features\Functions.cpp" />
@@ -148,6 +150,17 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="src\features\weapon.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <LuaSrc Include="vendor\lua\src\*.c" Exclude="vendor\lua\src\lua.c;vendor\lua\src\luac.c;vendor\lua\src\onelua.c" />
+    <ClCompile Include="@(LuaSrc)">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <MASM Include="src\core\Spoof.asm" />

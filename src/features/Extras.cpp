@@ -245,6 +245,7 @@ namespace Extras {
 		Menu::Toggle("Fast Walk", FastWalk);
 		Menu::Toggle("Semi Transparent", GhostAlpha);
 		Menu::Toggle("Melee Damage x10", MeleeDamageBoost);
+		Menu::Toggle("Auto Armor", More::AutoArmor);
 		if (Menu::Int("Wanted Level", wantedLevel, 0, 5))
 		{
 			if (IsKeyPressed(VK_NUMPAD5))

@@ -64,6 +64,8 @@ enum SubMenus { //Add Sub Menus in here
 	TimeSpeedMenu,
 	OverlayMenu,
 	ProfileMenu,
+	LuaScriptsMenu,
+	LuaScriptMenu,
 };
 
 // toggle

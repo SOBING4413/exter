@@ -87,3 +87,10 @@ Perbaikan: Pull From Sky sebelumnya malah menaikkan pemain +50, sekarang menurun
 
 ## Discord Rich Presence (Loader)
 - Presence lewat IPC Discord langsung (tanpa library). Pengaturan di ExterCoreLoader.ini (ClientId, Details, State, LargeImage). Loader tetap terbuka selama game berjalan; --no-discord untuk mematikan.
+
+## Porting dari skrip Lua "Ultimate Tool"
+Ditambahkan (hanya yang belum ada di menu): Auto Armor (Self Extras), Teleport ke Objective dan Auto TP ke Waypoint (menu Teleport), Isi Amunisi Penuh (menu Weapons), lokasi Diamond Casino dan Ammu-Nation. Fitur lain di skrip (God Mode, Super Jump, No Clip, Never Wanted, Invisible, dll.) sudah ada sehingga tidak diduplikasi.
+Tidak dipindahkan: troll ke pemain lain dan "Service Transactions".
+
+## Dukungan skrip Lua
+Modul `features/LuaHost` (Lua 5.4, state terpisah per skrip, sandbox, batas instruksi 3 juta dan memori 64 MB, auto-nonaktif setelah 5 error). Submenu "Lua Scripts" di paling bawah Menu Utama. `Build.bat` mengunduh Lua dan menyalin folder `scripts`. Contoh: `scripts/ultimate_tool.lua`.

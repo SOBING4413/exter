@@ -67,3 +67,7 @@ GPL v3, lihat `LICENSE`. Dimodifikasi dari proyek asli MH-Base-v1.
 
 ## Logo
 `Resources/exter_logo.png` adalah logo resmi (dipakai sebagai ikon Loader.exe; di dalam game digambar langsung di banner menu).
+
+## Skrip Lua (seperti YimMenu)
+Taruh file `.lua` di folder `scripts` (di samping `ExterCore.dll`). Di game, **Menu Utama > Lua Scripts** (paling bawah) otomatis berisi satu submenu per skrip. Tersedia "Muat Ulang Semua Skrip" tanpa restart game. `Build.bat` mengunduh Lua 5.4.7 otomatis sekali (butuh internet); tanpa Lua, DLL tetap jalan tanpa fitur skrip. Daftar API dan contoh: `scripts\README_SCRIPTS.txt`, `scripts\ultimate_tool.lua`.
+Skrip berjalan di sandbox (tanpa akses file/OS, ada batas instruksi dan memori), dan API hanya untuk diri sendiri, kendaraan, dan dunia lokal.

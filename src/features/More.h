@@ -21,4 +21,8 @@ namespace More {
 	void Shutdown();				// kembalikan time scale dll saat unload
 
 	extern float NoClipSpeed;
+	extern bool AutoArmor;			// armor otomatis terisi saat < 50
+	extern bool AutoTPWaypoint;		// teleport otomatis ke waypoint saat dipasang
+	void TeleportToObjective();		// teleport ke blip objective misi (jika ada)
+	void RefillCurrentAmmo();		// isi penuh amunisi senjata yang dipegang
 }

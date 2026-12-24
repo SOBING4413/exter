@@ -111,6 +111,7 @@ void main()
 		// Extras (self / vehicle / world / misc)
 		Extras::Loop();
 		More::Loop();
+		LuaHost::Loop();
 
 		// Features:: (rainbow menu dll)
 		Features::UpdateLoop();
@@ -142,6 +143,7 @@ void main()
 			Menu::MenuOption("Online", HubOnline);
 			Menu::MenuOption("Protections", ProtectionMenu);
 			Menu::MenuOption("Settings", Settings);
+			Menu::MenuOption(Menu::Tools::StringToChar(std::string("~g~Lua Scripts ~c~(") + std::to_string(LuaHost::Count()) + ")"), LuaScriptsMenu);
 		}
 		break;
 
@@ -322,6 +324,7 @@ void main()
 			Menu::Toggle("Rapid Fire", RapidFireFlag);
 			Menu::Toggle("Infinite Combat Roll", InfiniteRoll);
 			Menu::Toggle("Silent Aim", SilentAimFlag);
+			if (Menu::Option("Isi Amunisi Penuh")) More::RefillCurrentAmmo();
 			DrawCustomDamage();
 		}
 		break;
@@ -333,6 +336,8 @@ void main()
 			Menu::Title("Teleport");
 			Menu::MenuOption("Lokasi Populer", TeleportListMenu);
 			Menu::MenuOption("Slot Posisi (5)", TeleportSlotMenu);
+			if (Menu::Option("Teleport ke Objective")) More::TeleportToObjective();
+			Menu::Toggle("Auto TP ke Waypoint", More::AutoTPWaypoint);
 			if (Menu::Option("Teleport to waypoint"))
 			{
 				teleport_to_marker();
@@ -513,6 +518,8 @@ void main()
 		case TimeSpeedMenu:      More::DrawTimeSpeed(); break;
 		case OverlayMenu:        More::DrawOverlay(); break;
 		case ProfileMenu:        More::DrawProfiles(); break;
+		case LuaScriptsMenu:     LuaHost::DrawScriptList(); break;
+		case LuaScriptMenu:      LuaHost::DrawScript(); break;
 #pragma endregion Fitur Tambahan v2
 
 #pragma region Theme Menu
