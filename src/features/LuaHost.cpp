@@ -5,6 +5,14 @@
 #include <memory>
 #include <algorithm>
 
+// Windows.h mendefinisikan makro min/max yang merusak std::min/std::max
+#ifdef min
+#undef min
+#endif
+#ifdef max
+#undef max
+#endif
+
 #if defined(__has_include)
 #  if __has_include("lua.h") && __has_include("lauxlib.h") && __has_include("lualib.h")
 #    define EXTER_HAS_LUA 1
